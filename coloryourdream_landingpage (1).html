@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorYourDream – Gedruckte Malbücher mit deutschlandweitem Versand</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0f2042',
+              navyLight: '#1a3263',
+              slateBg: '#f4f7fb',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Marken-Farbverläufe angelehnt an das ColorYourDream-Logo */
+    .brand-gradient-text {
+      background: linear-gradient(90deg, #0077b6 0%, #6d28d9 38%, #f97316 72%, #eab308 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand-gradient-bar {
+      background: linear-gradient(90deg, #0077b6 0%, #6d28d9 38%, #f97316 72%, #eab308 100%);
+    }
+    .brand-gradient-btn {
+      background: linear-gradient(135deg, #0f2042 0%, #1d356b 100%);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .brand-gradient-btn:hover {
+      background: linear-gradient(135deg, #162c5a 0%, #254387 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(15, 32, 66, 0.28);
+    }
+    .cover-shadow {
+      box-shadow: 0 25px 50px -12px rgba(15, 32, 66, 0.18), 0 0 0 1px rgba(15, 32, 66, 0.06);
+    }
+    /* Optionaler Schwarz-Weiß / Line-Art-Effekt für hochgeladene Fotos */
+    .lineart-filter {
+      filter: grayscale(100%) contrast(215%) brightness(112%);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. HEADER / NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cydLogoGrad" x1="4" y1="6" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0077b6"/>
+                <stop offset="40%" stop-color="#6d28d9"/>
+                <stop offset="75%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+            </defs>
+            <path d="M5 29C9.5 26 15 26.5 20 30C25 26.5 30.5 26 35 29V13C30.5 10.5 25 11 20 14.5C15 11 9.5 10.5 5 13V29Z" stroke="#0f2042" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M20 14.5V30" stroke="#0f2042" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 22L31.5 9.5C32.4 8.5 33.9 8.4 34.9 9.3C35.9 10.2 35.9 11.7 35 12.7L24.5 25L20 26L21 22Z" fill="url(#cydLogoGrad)" stroke="#0f2042" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-xl tracking-tight text-brand-navy">
+              Color<span class="brand-gradient-text">Your</span>Dream
+            </span>
+            <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-500 mt-0.5 hidden sm:block">
+              Gedruckte Malbücher · DE-Versand
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#formate" class="hover:text-brand-navy transition-colors">Formate</a>
+          <a href="#foto-studio" class="hover:text-brand-navy transition-colors">Foto-Studio</a>
+          <a href="#vorlagen" class="hover:text-brand-navy transition-colors">Vorlagen</a>
+          <a href="#preise" class="hover:text-brand-navy transition-colors">Privatkunden</a>
+          <a href="#praxen" class="hover:text-brand-navy transition-colors">Praxen &amp; Gastro</a>
+          <a href="#bestellen" class="hover:text-brand-navy transition-colors">Bestellen</a>
+          <a href="#faq" class="hover:text-brand-navy transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#bestellen" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white brand-gradient-btn">
+            Jetzt bestellen
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Menü öffnen" class="lg:hidden p-2.5 rounded-xl text-brand-navy hover:bg-slate-100 transition-colors">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <a href="#formate" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Formate</a>
+      <a href="#foto-studio" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Foto-Studio</a>
+      <a href="#vorlagen" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Vorlagen</a>
+      <a href="#preise" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Privatkunden (Print)</a>
+      <a href="#praxen" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Praxen &amp; Gastro (B2B)</a>
+      <a href="#bestellen" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Bestellen</a>
+      <a href="#faq" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">FAQ</a>
+      <a href="#rechtliches" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-slateBg hover:text-brand-navy">Rechtliches</a>
+      <a href="#bestellen" class="mobile-nav-link block text-center mt-2 px-4 py-3 rounded-xl text-base font-semibold text-white brand-gradient-btn">Jetzt bestellen</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO-SEKTION MIT LIVE-TITELBLATT ==================== -->
+    <section id="formate" class="relative bg-gradient-to-b from-brand-slateBg via-white to-white pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+      <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[520px] h-[520px] rounded-full bg-blue-100/40 blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Linke Spalte: Positionierung & Zwei-Größen-Logik -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left lg:pt-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold tracking-wide text-brand-navy">
+              <span class="w-2 h-2 rounded-full brand-gradient-bar"></span>
+              0 € STARTKAPITAL &middot; ECHTE DRUCK-MALBÜCHER (KEIN PDF) &middot; DE-VERSAND
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.1] tracking-tight text-brand-navy">
+              Echte gedruckte Malbücher. <span class="brand-gradient-text">Individuell &amp; für Praxen.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Wir fertigen echte, gebundene Malbücher mit deutschlandweitem Versand – als <strong>Großformat (bis 30 cm Höhe)</strong> für Kinder, Arztpraxen &amp; Gastronomie sowie als <strong>Kleinformat (10–20 cm Höhe)</strong> für individuelle Foto-Geschenke.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a href="#bestellen" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-base font-semibold text-white brand-gradient-btn">
+                Print-Buch anfragen
+              </a>
+              <a href="#praxen" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-base font-semibold text-brand-navy bg-white border border-slate-300 hover:border-brand-navy hover:bg-slate-50 transition-colors">
+                Praxen &amp; Gastro (B2B)
+              </a>
+            </div>
+
+            <!-- Zwei-Größen-Karten -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 text-left">
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Kinder &amp; B2B</p>
+                <p class="font-display font-bold text-base text-brand-navy mt-0.5">Großformat · bis 30 cm Höhe</p>
+                <p class="text-xs text-slate-600 mt-1">15–20 cm Breite · Feuerwehr, Zoo &amp; Tiere · ideal für Wartezimmer &amp; Tische.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Individuelle Wünsche</p>
+                <p class="font-display font-bold text-base text-brand-navy mt-0.5">Kleinformat · 10–20 cm Höhe</p>
+                <p class="text-xs text-slate-600 mt-1">15–20 cm Breite · eigene Fotos, Namen &amp; Erinnerungsgeschenke.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Interaktive Live-Titelblatt-Vorschau -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="w-full max-w-md">
+              <div class="relative bg-white rounded-2xl cover-shadow overflow-hidden aspect-[3/4] flex flex-col justify-between p-6 sm:p-7 border border-slate-200/70">
+                <div class="absolute top-0 left-0 right-0 h-1.5 brand-gradient-bar"></div>
+
+                <!-- Kopfbereich -->
+                <div class="text-center pt-1">
+                  <p class="font-display font-extrabold text-lg tracking-tight text-brand-navy">
+                    Color<span class="brand-gradient-text">Your</span>Dream
+                  </p>
+                  <p class="text-[8px] font-semibold tracking-[0.18em] uppercase text-slate-400 mt-0.5">
+                    Gedrucktes Malbuch &middot; Deutschlandweiter Versand
+                  </p>
+                  <div class="mt-2.5 flex items-center justify-center gap-2">
+                    <span id="coverCategoryBadge" class="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-blue-50 text-brand-navy border border-blue-200">
+                      Großformat (bis 30 cm)
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Titel / Name / Thema -->
+                <div class="text-center my-1.5">
+                  <p class="text-[11px] font-medium text-slate-500">Mein gedrucktes Malbuch</p>
+                  <h2 id="coverTitleDisplay" class="font-display font-extrabold text-xl sm:text-2xl text-brand-navy mt-1 leading-tight break-words">
+                    Max – Feuerwehr
+                  </h2>
+                  <p id="coverSubtitleDisplay" class="text-[11px] font-medium text-slate-500 mt-1">
+                    Themenwelt · 15–20 cm Breite · 3 mm Bleed
+                  </p>
+                </div>
+
+                <!-- Motiv-Rahmen -->
+                <div class="flex-1 my-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
+                  <img
+                    id="coverUploadedImg"
+                    src=""
+                    alt="Vorschau deines Motivs"
+                    class="hidden absolute inset-0 w-full h-full object-cover rounded-lg transition-all duration-200"
+                  />
+
+                  <div id="coverVisualGross" class="flex flex-col items-center">
+                    <svg class="w-14 h-14 text-brand-navy/80 mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="8" y="24" width="32" height="22" rx="3" fill="#ffffff"/>
+                      <path d="M40 28h10l6 8v10H40V28z" fill="#ffffff"/>
+                      <circle cx="19" cy="48" r="5" fill="#ffffff"/>
+                      <circle cx="47" cy="48" r="5" fill="#ffffff"/>
+                      <path d="M14 24v-6h18v6M12 14h24" stroke="#f97316" stroke-width="2.5"/>
+                    </svg>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-brand-navy">Kinder- &amp; B2B-Edition</p>
+                    <p class="text-[10px] text-slate-500 mt-0.5 max-w-[210px]">Kräftige Linien, Zoo &amp; Feuerwehr, optional Logo</p>
+                  </div>
+
+                  <div id="coverVisualKlein" class="hidden flex-col items-center">
+                    <svg class="w-14 h-14 text-brand-navy/80 mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="8" y="14" width="48" height="36" rx="4" fill="#ffffff"/>
+                      <circle cx="23" cy="27" r="4"/>
+                      <path d="M12 44l12-12 9 9 8-7 11 10"/>
+                      <path d="M44 10l4 4m0-4l-4 4" stroke="#6d28d9" stroke-width="2"/>
+                    </svg>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-brand-navy">Individuelles Foto-Unikat</p>
+                    <p class="text-[10px] text-slate-500 mt-0.5 max-w-[210px]">Lade ein Foto hoch, um es live auf dem Cover zu testen</p>
+                  </div>
+                </div>
+
+                <!-- Fußzeile -->
+                <div class="text-center pt-2 border-t border-slate-100 space-y-1">
+                  <p id="coverDedicationDisplay" class="text-[11px] italic font-medium text-brand-navy/80">
+                    Gebundener Druck &middot; Versand in ganz Deutschland
+                  </p>
+                  <p class="text-[9px] font-semibold tracking-wider uppercase text-slate-400">
+                    ColorYourDream &middot; Druck &amp; Bindung auf Bestellung
+                  </p>
+                </div>
+              </div>
+
+              <!-- Steuerungsleiste unter dem Cover -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 mt-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Live-Titelblatt anpassen</span>
+                  <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Print-Vorschau</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="previewFormatSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Format-Kategorie</label>
+                    <select id="previewFormatSelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                      <option value="gross" selected>Groß (bis 30 cm Höhe)</option>
+                      <option value="klein">Klein (10–20 cm Höhe)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="previewNameInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Name / Anlass / Betrieb</label>
+                    <input id="previewNameInput" type="text" maxlength="36" value="Max – Feuerwehr" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="previewSubtitleInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Thema / Untertitel</label>
+                    <input id="previewSubtitleInput" type="text" maxlength="48" value="Themenwelt · 15–20 cm Breite" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy" />
+                  </div>
+                  <div>
+                    <label for="previewDedicationInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Widmung / Hinweis</label>
+                    <input id="previewDedicationInput" type="text" maxlength="44" value="Gebundener Druck · Versand in ganz Deutschland" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy" />
+                  </div>
+                </div>
+
+                <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-slate-100">
+                  <label class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-brand-slateBg border border-slate-200 hover:border-brand-navy/40 text-xs font-semibold text-brand-navy cursor-pointer transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>Eigenes Foto testen</span>
+                    <input id="coverPhotoUpload" type="file" accept="image/*" class="hidden" />
+                  </label>
+
+                  <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                    <input id="lineArtToggle" type="checkbox" class="rounded border-slate-300 text-brand-navy focus:ring-brand-navy" checked />
+                    <span>Ausmal-Effekt (Line-Art S/W)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EIGENES FOTO-STUDIO ==================== -->
+    <section id="foto-studio" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-700">Individuelle Bilder · Eigenes Foto-Studio</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy mt-2">
+              Eigene Fotos hochladen &amp; als Ausmal-Vorschau prüfen
+            </h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg">
+              Ziehe mehrere Fotos per Drag &amp; Drop hinein oder wähle sie aus. Das erste Bild wird automatisch in das Live-Titelblatt übernommen – inklusive Line-Art-Filter, Löschen- und „Als Cover“-Funktion.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-sm font-semibold cursor-pointer hover:bg-brand-navyLight transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>Fotos auswählen</span>
+              <input id="studioPhotoInput" type="file" multiple accept="image/*" class="hidden" />
+            </label>
+            <button id="studioClearAllBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+              Alle entfernen
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Drag & Drop Zone + Qualitäts- & Rechte-Check -->
+          <div class="lg:col-span-5 space-y-4">
+            <div id="studioDropZone" class="rounded-2xl border-2 border-dashed border-slate-300 bg-brand-slateBg/70 hover:border-brand-navy transition-colors p-8 text-center cursor-pointer">
+              <svg class="w-11 h-11 text-brand-navy/70 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+              <p class="font-display font-bold text-base text-brand-navy">Fotos hier ablegen (Drag &amp; Drop)</p>
+              <p class="text-xs text-slate-500 mt-1">Mehrere JPG-, PNG- oder WebP-Dateien möglich · Vorschau lokal im Browser</p>
+              <p id="studioCountBadge" class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-brand-navy">
+                0 Fotos ausgewählt
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm text-brand-navy">Qualitäts- &amp; Rechte-Check</h3>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-brand-navy cursor-pointer">
+                  <input id="studioLineArtToggle" type="checkbox" class="rounded border-slate-300 text-brand-navy focus:ring-brand-navy" checked />
+                  <span>Line-Art-Filter aktiv</span>
+                </label>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                <li>&bull; <strong>Schärfe &amp; Licht:</strong> Möglichst scharfe Motive ohne starkes Gegenlicht für saubere Konturen.</li>
+                <li>&bull; <strong>Bildrechte:</strong> Bitte nur Fotos oder Logos hochladen, an denen du die Nutzungsrechte besitzt.</li>
+                <li>&bull; <strong>Format-Tipp:</strong> Für individuelle Foto-Bücher empfehlen wir das Kleinformat (10–20 cm Höhe) oder Großformat (bis 30 cm).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Vorschau-Galerie -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl border border-slate-200 bg-brand-slateBg/40 p-5 sm:p-6 min-h-[260px]">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-base text-brand-navy">Vorschau-Galerie (Cover &amp; Seiten)</h3>
+                <span class="text-xs text-slate-500">Klick auf „Als Cover“ setzt das Bild ins Live-Titelblatt</span>
+              </div>
+
+              <div id="studioEmptyState" class="py-12 text-center text-sm text-slate-500">
+                Noch keine individuellen Fotos hochgeladen. Wähle oben oder im Drop-Feld deine Bilder aus.
+              </div>
+
+              <div id="studioGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VORLAGEN-TABS ==================== -->
+    <section id="vorlagen" class="py-16 sm:py-24 bg-brand-slateBg/50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Beispiel-Vorlagen</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy mt-2">
+            Vorlagen für Kinder, Geschenke &amp; B2B-Branchen
+          </h2>
+          <p class="text-slate-600 mt-3 text-base sm:text-lg">
+            Alle gedruckten Malbücher werden erst nach Auftragserteilung bzw. Vorkasse produziert – ohne Lagerzwang.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+          <button type="button" data-tab="kinder-gross" class="template-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-brand-navy text-white shadow-sm">
+            Kinder-Groß (bis 30 cm)
+          </button>
+          <button type="button" data-tab="individuell-klein" class="template-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            Individuell-Klein (10–20 cm)
+          </button>
+          <button type="button" data-tab="b2b-branchen" class="template-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            B2B-Branchen (Praxen &amp; Gastro)
+          </button>
+        </div>
+
+        <!-- Tab 1: Kinder-Groß -->
+        <div data-tab-panel="kinder-gross" class="template-panel grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center shadow-sm">
+            <div class="w-36 h-48 flex-shrink-0 bg-brand-slateBg rounded-xl border border-slate-200 p-4 flex flex-col items-center justify-between text-center">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Groß · 30 cm</span>
+              <svg class="w-16 h-16 text-brand-navy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="24" width="32" height="22" rx="3" fill="#ffffff"/>
+                <path d="M40 28h10l6 8v10H40V28z" fill="#ffffff"/>
+                <circle cx="19" cy="48" r="5" fill="#ffffff"/>
+                <circle cx="47" cy="48" r="5" fill="#ffffff"/>
+                <path d="M14 24v-6h18v6M12 14h24" stroke="#f97316" stroke-width="2.5"/>
+              </svg>
+              <span class="text-[9px] font-bold text-brand-navy leading-tight">Feuerwehr</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">Feuerwehr &amp; Blaulicht</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Großformatige Malmotive bis 30 cm Höhe mit dicken Konturen für Bunt- und Filzstifte.
+              </p>
+              <button type="button" data-select-segment="privat" data-select-format="gross" data-prefill-note="Vorlage: Feuerwehr & Blaulicht (Großformat bis 30 cm)" class="prefill-template-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-blue-700">
+                Als Print-Buch anfragen &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center shadow-sm">
+            <div class="w-36 h-48 flex-shrink-0 bg-brand-slateBg rounded-xl border border-slate-200 p-4 flex flex-col items-center justify-between text-center">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Groß · 30 cm</span>
+              <svg class="w-16 h-16 text-brand-navy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="34" r="16" fill="#ffffff"/>
+                <circle cx="20" cy="20" r="6" fill="#ffffff"/>
+                <circle cx="44" cy="20" r="6" fill="#ffffff"/>
+                <circle cx="26" cy="32" r="2" fill="#0f2042"/>
+                <circle cx="38" cy="32" r="2" fill="#0f2042"/>
+                <path d="M27 40q5 4 10 0"/>
+              </svg>
+              <span class="text-[9px] font-bold text-brand-navy leading-tight">Zoo &amp; Tiere</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">Zoo &amp; Wildtiere</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Abwechslungsreiche Tierwelten für Kinder – ideal als Geschenk oder für Wartezimmer und Tische.
+              </p>
+              <button type="button" data-select-segment="privat" data-select-format="gross" data-prefill-note="Vorlage: Zoo & Wildtiere (Großformat bis 30 cm)" class="prefill-template-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-blue-700">
+                Als Print-Buch anfragen &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Individuell-Klein -->
+        <div data-tab-panel="individuell-klein" class="template-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center shadow-sm">
+            <div class="w-32 h-40 flex-shrink-0 bg-brand-slateBg rounded-xl border border-slate-200 p-3 flex flex-col items-center justify-between text-center">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full">Klein · 10–20 cm</span>
+              <svg class="w-12 h-12 text-brand-navy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="14" width="48" height="36" rx="4"/>
+                <path d="M12 42l12-12 9 9 8-7 11 10"/>
+                <circle cx="22" cy="26" r="3"/>
+              </svg>
+              <span class="text-[9px] font-bold text-brand-navy leading-tight">Foto-Unikat</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">Eigene Fotos &amp; Familie</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Kompaktes Geschenkformat (10–20 cm Höhe, 15–20 cm Breite) mit eigenen Lieblingsfotos, Namen und Widmung als gebundenes Einzelstück.
+              </p>
+              <button type="button" data-select-segment="privat" data-select-format="klein" data-prefill-note="Vorlage: Eigene Fotos & Familie (Kleinformat 10–20 cm)" class="prefill-template-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-blue-700">
+                Als Print-Buch anfragen &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center shadow-sm">
+            <div class="w-32 h-40 flex-shrink-0 bg-brand-slateBg rounded-xl border border-slate-200 p-3 flex flex-col items-center justify-between text-center">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full">Klein · 10–20 cm</span>
+              <svg class="w-12 h-12 text-brand-navy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="24" r="6"/>
+                <circle cx="40" cy="24" r="6"/>
+                <path d="M12 46c2-9 22-9 24 0M28 46c2-9 22-9 24 0"/>
+              </svg>
+              <span class="text-[9px] font-bold text-brand-navy leading-tight">Jubiläum &amp; Reise</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">Jubiläum, Hochzeit &amp; Reise</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Handliche Erinnerungsbücher für besondere Anlässe – professionell gedruckt und deutschlandweit versendet.
+              </p>
+              <button type="button" data-select-segment="privat" data-select-format="klein" data-prefill-note="Vorlage: Jubiläum & Reise (Kleinformat 10–20 cm)" class="prefill-template-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-blue-700">
+                Als Print-Buch anfragen &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: B2B-Branchen -->
+        <div data-tab-panel="b2b-branchen" class="template-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center shadow-sm">
+            <div class="w-36 h-48 flex-shrink-0 bg-brand-slateBg rounded-xl border border-slate-200 p-4 flex flex-col items-center justify-between text-center">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">B2B · Logo</span>
+              <svg class="w-16 h-16 text-brand-navy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="12" y="10" width="40" height="44" rx="4"/>
+                <path d="M32 22v20M22 32h20" stroke="#0077b6" stroke-width="3"/>
+              </svg>
+              <span class="text-[9px] font-bold text-brand-navy leading-tight">Wartezimmer</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">Wartezimmer-Malbücher (Arztpraxen)</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Vorgestaltete Kinder-Malbücher für Kinderarzt-, Zahnarzt- und Allgemeinpraxen – optional mit Praxis-Logo oder Stempel auf dem Cover.
+              </p>
+              <button type="button" data-select-segment="praxis" data-select-industry="Arztpraxis" data-prefill-note="B2B-Anfrage (Arztpraxis): Wartezimmer-Malbücher inkl. Logo-Option" class="prefill-template-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-blue-700">
+                Praxis-Paket anfragen &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center shadow-sm">
+            <div class="w-36 h-48 flex-shrink-0 bg-brand-slateBg rounded-xl border border-slate-200 p-4 flex flex-col items-center justify-between text-center">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">B2B · Gastro</span>
+              <svg class="w-16 h-16 text-brand-navy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="16" width="32" height="36" rx="3"/>
+                <rect x="16" y="11" width="32" height="36" rx="3" fill="#ffffff"/>
+                <rect x="22" y="6" width="32" height="36" rx="3" fill="#ffffff"/>
+              </svg>
+              <span class="text-[9px] font-bold text-brand-navy leading-tight">Gastro, Café &amp; Bar</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">Tisch- &amp; Wartezeit-Malbücher</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Für Gastronomen, Cafés und Bars: entspannte Beschäftigung am Tisch oder Tresen, inkl. Logo &amp; Staffelpreisen (10 / 25 / 50 Stück).
+              </p>
+              <button type="button" data-select-segment="praxis" data-select-industry="Café" data-prefill-note="B2B-Anfrage (Gastronomie / Café / Bar): Tisch- & Wartezeit-Malbücher mit Logo" class="prefill-template-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-blue-700">
+                Gastro-Paket anfragen &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PAKETE & PREISE (PRIVATKUNDEN – PRINT) ==================== -->
+    <section id="preise" class="py-16 sm:py-24 bg-brand-slateBg border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Privatkunden · Gedruckte Bücher</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy mt-2">
+            Faire Print-Preise nach Größe &amp; Umfang
+          </h2>
+          <p class="text-slate-600 mt-3 text-base sm:text-lg">
+            Kein PDF-Verkauf: Alle Preise gelten für echte, gebundene Malbücher zzgl. deutschlandweitem Versand.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Großformat (Kinder) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Großformat · Kinder</span>
+                <h3 class="font-display font-bold text-2xl text-brand-navy mt-0.5">Bis 30 cm Höhe</h3>
+                <p class="text-xs text-slate-500 mt-0.5">15–20 cm Breite · Themenwelten (Zoo, Feuerwehr, Tiere)</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-navy">Bestseller</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+              <div class="rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">10 Seiten</p>
+                  <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">14,99 €</p>
+                  <p class="text-xs text-slate-600 mt-2">Schnupper-Buch (Print)</p>
+                </div>
+                <button type="button" data-format="gross" data-pages="10" class="select-print-pkg mt-4 w-full py-2.5 px-3 rounded-lg text-xs font-semibold bg-brand-slateBg text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">
+                  Auswählen
+                </button>
+              </div>
+
+              <div class="rounded-xl border-2 border-brand-navy p-4 flex flex-col justify-between bg-blue-50/20">
+                <div>
+                  <p class="text-xs font-semibold text-blue-700">20 Seiten</p>
+                  <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">22,99 €</p>
+                  <p class="text-xs text-slate-600 mt-2">Standard / Bestseller</p>
+                </div>
+                <button type="button" data-format="gross" data-pages="20" class="select-print-pkg mt-4 w-full py-2.5 px-3 rounded-lg text-xs font-semibold text-white brand-gradient-btn">
+                  Auswählen
+                </button>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">30 Seiten</p>
+                  <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">27,99 €</p>
+                  <p class="text-xs text-slate-600 mt-2">Plus / Geschenk</p>
+                </div>
+                <button type="button" data-format="gross" data-pages="30" class="select-print-pkg mt-4 w-full py-2.5 px-3 rounded-lg text-xs font-semibold bg-brand-slateBg text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">
+                  Auswählen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kleinformat (Individuell) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Kleinformat · Individuell</span>
+                <h3 class="font-display font-bold text-2xl text-brand-navy mt-0.5">10–20 cm Höhe</h3>
+                <p class="text-xs text-slate-500 mt-0.5">15–20 cm Breite · eigene Fotos, Namen &amp; Geschenke</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800">Unikat</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+              <div class="rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">10 Seiten</p>
+                  <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">19,99 €</p>
+                  <p class="text-xs text-slate-600 mt-2">Mini-Unikat (Print)</p>
+                </div>
+                <button type="button" data-format="klein" data-pages="10" class="select-print-pkg mt-4 w-full py-2.5 px-3 rounded-lg text-xs font-semibold bg-brand-slateBg text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">
+                  Auswählen
+                </button>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">20 Seiten</p>
+                  <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">29,99 €</p>
+                  <p class="text-xs text-slate-600 mt-2">Foto-Geschenk</p>
+                </div>
+                <button type="button" data-format="klein" data-pages="20" class="select-print-pkg mt-4 w-full py-2.5 px-3 rounded-lg text-xs font-semibold bg-brand-slateBg text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">
+                  Auswählen
+                </button>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">30 Seiten</p>
+                  <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">36,99 €</p>
+                  <p class="text-xs text-slate-600 mt-2">Edition Plus</p>
+                </div>
+                <button type="button" data-format="klein" data-pages="30" class="select-print-pkg mt-4 w-full py-2.5 px-3 rounded-lg text-xs font-semibold bg-brand-slateBg text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">
+                  Auswählen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. B2B-BEREICH (ARZTPRAXEN, GASTRONOMEN, CAFÉS, BARS) ==================== -->
+    <section id="praxen" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">B2B · Arztpraxen &amp; Gewerbe</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy mt-2">
+            Vorgestaltete Malbücher für Praxen, Gastronomie, Cafés &amp; Bars
+          </h2>
+          <p class="text-slate-600 mt-3 text-base sm:text-lg">
+            Großformat (bis 30 cm Höhe) mit kindgerechten Linien – optional mit Logo oder Stempel auf dem Cover.
+          </p>
+        </div>
+
+        <!-- Branchen-Karten -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          <div class="rounded-2xl border border-slate-200 bg-brand-slateBg/60 p-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Gesundheit</p>
+              <h3 class="font-display font-bold text-lg text-brand-navy mt-1">Arztpraxen</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Wartezimmer-Malbücher für Kinder-, Zahnarzt- &amp; Allgemeinpraxen – optional mit Praxis-Logo.
+              </p>
+            </div>
+            <button type="button" data-industry="Arztpraxis" class="select-industry-btn mt-4 text-left text-xs font-semibold text-brand-navy hover:text-blue-700">
+              Für Arztpraxis anfragen &rarr;
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-brand-slateBg/60 p-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Gastronomie</p>
+              <h3 class="font-display font-bold text-lg text-brand-navy mt-1">Gastronomen</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Tisch-Malbücher für Restaurants &amp; Gasthäuser bis zur Bestellung – familienfreundlich &amp; gebunden.
+              </p>
+            </div>
+            <button type="button" data-industry="Gastronomie" class="select-industry-btn mt-4 text-left text-xs font-semibold text-brand-navy hover:text-blue-700">
+              Für Gastronomie anfragen &rarr;
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-brand-slateBg/60 p-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Tagesgeschäft</p>
+              <h3 class="font-display font-bold text-lg text-brand-navy mt-1">Cafés</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Entspannte Wartezeit-Malbücher für Kaffeehäuser &amp; Bäckerei-Cafés – ideal als Mitnahme-Edition.
+              </p>
+            </div>
+            <button type="button" data-industry="Café" class="select-industry-btn mt-4 text-left text-xs font-semibold text-brand-navy hover:text-blue-700">
+              Für Café anfragen &rarr;
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-brand-slateBg/60 p-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-purple-700">Events &amp; Slots</p>
+              <h3 class="font-display font-bold text-lg text-brand-navy mt-1">Bars</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Kompakte Beschäftigung für Familien-Brunches, Nachmittags-Slots &amp; Sonderaktionen mit Logo.
+              </p>
+            </div>
+            <button type="button" data-industry="Bar" class="select-industry-btn mt-4 text-left text-xs font-semibold text-brand-navy hover:text-blue-700">
+              Für Bar anfragen &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- B2B-Staffelpreise -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <div class="bg-brand-slateBg/50 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">B2B-Starter</h3>
+              <p class="text-sm text-slate-500 mt-1">10 Stück · vorgestaltet</p>
+              <div class="mt-5">
+                <span class="font-display font-extrabold text-4xl text-brand-navy">79 €</span>
+                <span class="text-xs text-slate-500 ml-1">(ca. 7,90 € / Buch · brutto/netto klären)</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li>&check; Großformat bis 30 cm Höhe</li>
+                <li>&check; Wartezimmer-, Tisch- oder Tresen-Einsatz</li>
+                <li>&check; Deutschlandweiter Versand</li>
+              </ul>
+            </div>
+            <button type="button" data-b2b="praxis-starter" class="select-b2b-pkg mt-8 w-full py-3.5 px-4 rounded-xl text-sm font-semibold text-brand-navy bg-white border border-slate-300 hover:bg-brand-navy hover:text-white transition-colors">
+              Starter (10 Stück) anfragen
+            </button>
+          </div>
+
+          <div class="relative rounded-2xl border-2 border-brand-navy bg-white p-7 sm:p-8 flex flex-col justify-between shadow-xl">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white brand-gradient-bar">
+              Empfohlen
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">B2B-Standard</h3>
+              <p class="text-sm text-slate-500 mt-1">25 Stück · inkl. Logo</p>
+              <div class="mt-5">
+                <span class="font-display font-extrabold text-4xl text-brand-navy">149 €</span>
+                <span class="text-xs text-slate-500 ml-1">(ca. 5,96 € / Buch · brutto/netto klären)</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li>&check; Großformat bis 30 cm Höhe</li>
+                <li>&check; Inkl. Praxis-, Gastro-, Café- oder Bar-Logo</li>
+                <li>&check; Für laufenden Betrieb &amp; Gäste</li>
+              </ul>
+            </div>
+            <button type="button" data-b2b="praxis-standard" class="select-b2b-pkg mt-8 w-full py-3.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient-btn">
+              Standard (25 Stück) anfragen
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-brand-slateBg/50 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-navy">B2B-Vorrat</h3>
+              <p class="text-sm text-slate-500 mt-1">50 Stück · inkl. Logo &amp; Wunschmotiv</p>
+              <div class="mt-5">
+                <span class="font-display font-extrabold text-4xl text-brand-navy">249 €</span>
+                <span class="text-xs text-slate-500 ml-1">(ca. 4,98 € / Buch · brutto/netto klären)</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li>&check; Großformat bis 30 cm Höhe</li>
+                <li>&check; Inkl. Logo + 1 Themenwunsch</li>
+                <li>&check; Planbarer Quartals- oder Saisonbedarf</li>
+              </ul>
+            </div>
+            <button type="button" data-b2b="praxis-vorrat" class="select-b2b-pkg mt-8 w-full py-3.5 px-4 rounded-xl text-sm font-semibold text-brand-navy bg-white border border-slate-300 hover:bg-brand-navy hover:text-white transition-colors">
+              Vorrat (50 Stück) anfragen
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. BESTELLFORMULAR MIT PREIS- & VERSAND-VORSCHAU ==================== -->
+    <section id="bestellen" class="py-16 sm:py-24 bg-brand-slateBg border-t border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Jetzt anfragen</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy mt-2">
+            Print-Bestellung zusammenstellen
+          </h2>
+          <p class="text-slate-600 mt-3 text-base">
+            Wähle Privatkunde oder B2B, prüfe die Preis- &amp; Versandvorschau (Vorkasse, deutschlandweit) und exportiere deine Anfrage.
+          </p>
+        </div>
+
+        <form id="orderForm" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-9 shadow-sm space-y-6" novalidate>
+          <!-- Kundenart-Umschalter -->
+          <div class="grid grid-cols-2 gap-2 bg-brand-slateBg p-1.5 rounded-xl border border-slate-200">
+            <button type="button" id="segmentPrivatBtn" class="py-2.5 px-4 rounded-lg text-sm font-semibold bg-brand-navy text-white transition-colors">
+              Privatkunde (Print)
+            </button>
+            <button type="button" id="segmentPraxisBtn" class="py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white transition-colors">
+              B2B (Praxis / Gastro / Café / Bar)
+            </button>
+          </div>
+
+          <!-- Privatkunden-Optionen -->
+          <div id="privatFields" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="formatSelect" class="block text-sm font-semibold text-brand-navy mb-1.5">Größe / Format *</label>
+              <select id="formatSelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                <option value="gross" selected>Großformat (bis 30 cm Höhe · Kinder)</option>
+                <option value="klein">Kleinformat (10–20 cm Höhe · Individuell)</option>
+              </select>
+            </div>
+            <div>
+              <label for="pagesSelect" class="block text-sm font-semibold text-brand-navy mb-1.5">Seitenumfang *</label>
+              <select id="pagesSelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                <option value="10">10 Seiten</option>
+                <option value="20" selected>20 Seiten (Bestseller)</option>
+                <option value="30">30 Seiten (Plus)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- B2B-Optionen -->
+          <div id="praxisFields" class="hidden grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="industrySelect" class="block text-sm font-semibold text-brand-navy mb-1.5">Branche *</label>
+              <select id="industrySelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                <option value="Arztpraxis" selected>Arztpraxis (Wartezimmer)</option>
+                <option value="Gastronomie">Gastronomie / Restaurant (Tisch-Malbuch)</option>
+                <option value="Café">Café (Wartezeit &amp; Mitnahme)</option>
+                <option value="Bar">Bar (Nachmittags- &amp; Event-Slots)</option>
+              </select>
+            </div>
+            <div>
+              <label for="b2bPackageSelect" class="block text-sm font-semibold text-brand-navy mb-1.5">B2B-Paket *</label>
+              <select id="b2bPackageSelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy">
+                <option value="praxis-starter">B2B-Starter (10 Stück · vorgestaltet · 79 €)</option>
+                <option value="praxis-standard" selected>B2B-Standard (25 Stück · inkl. Logo · 149 €)</option>
+                <option value="praxis-vorrat">B2B-Vorrat (50 Stück · inkl. Logo &amp; Wunschmotiv · 249 €)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Name / Anlass / Betrieb & E-Mail -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="coverNameInput" class="block text-sm font-semibold text-brand-navy mb-1.5">Name / Anlass / Praxis- bzw. Betriebsname *</label>
+              <input id="coverNameInput" type="text" required placeholder="z. B. Max – Feuerwehr oder Café Sonnenschein" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy" />
+            </div>
+            <div>
+              <label for="emailInput" class="block text-sm font-semibold text-brand-navy mb-1.5">Deine E-Mail-Adresse *</label>
+              <input id="emailInput" type="email" required placeholder="name@beispiel.de" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy" />
+            </div>
+          </div>
+
+          <!-- Versand-Kalkulation -->
+          <div class="bg-brand-slateBg/70 rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="shippingSelect" class="text-sm font-semibold text-brand-navy">Versandart (Deutschlandweit · Vorkasse)</label>
+              <select id="shippingSelect" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                <option value="4.99" selected>DHL Kleinpaket / Standard-Versand (4,99 € Richtwert)</option>
+                <option value="6.19">DHL Paket bis 2 kg (6,19 € Richtwert)</option>
+                <option value="0.00">Abholung / Selbstorganisiert (0,00 €)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between text-sm pt-2 border-t border-slate-200/70">
+              <span class="text-slate-600">Buchpreis + Versand (unverbindliche Vorschau):</span>
+              <span id="pricePreview" class="font-display font-extrabold text-lg text-brand-navy">27,98 €</span>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Foto-/Logo-Upload -->
+          <div>
+            <label class="block text-sm font-semibold text-brand-navy mb-1.5">Fotos oder Logo hochladen (optional)</label>
+            <div id="dropZone" class="relative border-2 border-dashed border-slate-300 rounded-xl p-6 text-center bg-brand-slateBg/40 hover:border-brand-navy/50 transition-colors cursor-pointer">
+              <input id="photoInput" type="file" multiple accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+              <svg class="w-8 h-8 text-slate-400 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+              <p class="text-sm font-medium text-brand-navy">Dateien hier ablegen oder klicken</p>
+              <p class="text-xs text-slate-500 mt-1">JPG, PNG – Vorschau lokal im Browser</p>
+              <p id="fileListPreview" class="text-xs font-semibold text-emerald-700 mt-2 hidden"></p>
+            </div>
+            <div id="uploadThumbnails" class="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-3 hidden"></div>
+          </div>
+
+          <!-- Nachricht / Lieferadresse -->
+          <div>
+            <label for="messageInput" class="block text-sm font-semibold text-brand-navy mb-1.5">Lieferadresse (DE) &amp; Wünsche</label>
+            <textarea id="messageInput" rows="3" placeholder="Straße, PLZ, Ort in Deutschland, Wunschthema (Zoo, Feuerwehr) oder Logo-Hinweis..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy resize-y"></textarea>
+          </div>
+
+          <!-- Pflicht-Checkboxen -->
+          <div class="space-y-3">
+            <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input id="rightsCheckbox" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-brand-navy focus:ring-brand-navy" />
+              <span>Ich bestätige, dass ich die Rechte an allen übermittelten Fotos bzw. Logos besitze. *</span>
+            </label>
+            <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input id="privacyCheckbox" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-brand-navy focus:ring-brand-navy" />
+              <span>Ich habe die <a href="#rechtliches" class="underline text-brand-navy font-medium">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung einverstanden. *</span>
+            </label>
+          </div>
+
+          <div id="formError" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium"></div>
+
+          <button type="submit" class="w-full py-4 px-6 rounded-xl text-base font-semibold text-white brand-gradient-btn">
+            Bestellzusammenfassung erstellen
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FAQ-AKKORDEON ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Häufige Fragen</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy mt-2">
+            Gut zu wissen
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item bg-brand-slateBg/50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between p-5 text-left font-semibold text-brand-navy hover:bg-slate-100/70 transition-colors">
+              <span>Verkauft ColorYourDream auch PDFs?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+              Nein – wir liefern ausschließlich <strong>echte gedruckte Malbücher</strong> mit deutschlandweitem Versand.
+            </div>
+          </div>
+
+          <div class="faq-item bg-brand-slateBg/50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between p-5 text-left font-semibold text-brand-navy hover:bg-slate-100/70 transition-colors">
+              <span>Wie funktioniert der Versand per DHL Kleinpaket?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+              Das DHL Kleinpaket ist ein Geschäftskunden-Produkt (mit Vertrag) und passt größenmäßig zu unseren Formaten. Solange noch kein Vertrag aktiv ist, nutzen wir alternativ Standard-Versandoptionen.
+            </div>
+          </div>
+
+          <div class="faq-item bg-brand-slateBg/50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between p-5 text-left font-semibold text-brand-navy hover:bg-slate-100/70 transition-colors">
+              <span>Wie läuft die Produktion ohne Startkapital ab?</span>
+              <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+              Wir produzieren erst nach verbindlicher Freigabe bzw. Vorkasse – entweder über Print-on-Demand (z. B. Mixam für feste Themenwelten) oder über lokale Druckpartner in München für Einzelstücke.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. IMPRESSUM & DATENSCHUTZ ==================== -->
+    <section id="rechtliches" class="py-16 bg-brand-slateBg/40 border-t border-slate-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Rechtliche Angaben</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy mt-2">
+            Impressum &amp; Datenschutz
+          </h2>
+          <p class="text-sm text-slate-500 mt-2">
+            Verbindliche Kontaktangaben hinterlegt; Rechtsform, Steuernummer/USt-IdNr. sowie ggf. Kleinunternehmerregelung nach Anmeldung ergänzen.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 text-sm text-slate-600 space-y-2.5 leading-relaxed">
+            <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Impressum</h3>
+            <p class="font-semibold text-slate-800">Angaben gemäß § 5 DDG</p>
+            <p>
+              <strong>ColorYourDream</strong><br />
+              Felix Bass<br />
+              Zeppelinstraße 28<br />
+              89551 Königsbronn, Deutschland
+            </p>
+            <p>
+              <strong>Kontakt:</strong><br />
+              E-Mail: <a href="mailto:Bass_felix@web.de" class="text-brand-navy font-medium underline">Bass_felix@web.de</a>
+            </p>
+            <p class="text-xs text-slate-500 pt-1">
+              <strong>Gewerbe &amp; Steuer:</strong> [RECHTSFORM, Z. B. EINZELUNTERNEHMEN] · [KLEINUNTERNEHMERREGELUNG § 19 UStG / STEUERNUMMER / USt-ID-NR.] · Alle B2B-Preise: Brutto-/Netto-Klärung im Angebot.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 text-sm text-slate-600 space-y-2.5 leading-relaxed">
+            <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Datenschutzerklärung (Kurzvorlage)</h3>
+            <p>
+              Verantwortlicher im Sinne der DSGVO: <strong>Felix Bass</strong>, Zeppelinstraße 28, 89551 Königsbronn, E-Mail: <a href="mailto:Bass_felix@web.de" class="text-brand-navy font-medium underline">Bass_felix@web.de</a>.
+            </p>
+            <p>
+              Übermittelte Bestellanfragen, Lieferadressen, Fotos und Logos werden ausschließlich zur Angebotserstellung, Druckabwicklung und Versandvorbereitung verarbeitet.
+            </p>
+            <p class="text-xs text-slate-500">
+              <strong>Lokale Browser-Vorschau:</strong> Hochgeladene Fotos im Live-Titelblatt und Foto-Studio werden ausschließlich lokal in deinem Browser verarbeitet und nicht automatisch an einen Server übertragen. Beim Versand per E-Mail/<code>mailto:</code> gelten die Datenschutzbedingungen deines E-Mail-Anbieters.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="bg-brand-navy text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-display font-extrabold text-xl text-white tracking-tight">
+            Color<span class="brand-gradient-text">Your</span>Dream
+          </p>
+          <p class="text-xs text-slate-400 mt-1">
+            Gedruckte Malbücher &middot; Deutschlandweiter Versand &middot; Königsbronn
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 text-sm text-slate-600 space-y-2.5 leading-relaxed">
+            <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Impressum</h3>
+            <p class="font-semibold text-slate-800">Angaben gemäß § 5 DDG</p>
+            <p>
+              <strong>ColorYourDream</strong><br />
+              [DEIN NAME / INHABER]<br />
+              [STRASSE &amp; HAUSNUMMER]<br />
+              [PLZ] München, Deutschland
+            </p>
+            <p>
+              <strong>Kontakt:</strong><br />
+              E-Mail: <span class="text-brand-navy font-medium">[DEINE E-MAIL]</span><br />
+              Steuer-/USt-Hinweis: [KLEINUNTERNEHMER § 19 UStG / USt-ID]
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 text-sm text-slate-600 space-y-2.5 leading-relaxed">
+            <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Datenschutzerklärung (Kurzvorlage)</h3>
+            <p>
+              Verantwortlicher im Sinne der DSGVO: <strong>[DEIN NAME]</strong>, [ADRESSE], E-Mail: <strong>[DEINE E-MAIL]</strong>.
+            </p>
+            <p>
+              Übermittelte Anfragen, Fotos und Logos werden ausschließlich zur Angebotserstellung, Druckabwicklung und Versandvorbereitung verarbeitet.
+            </p>
+            <p class="text-xs text-slate-500">
+              Hochgeladene Dateien im Browser werden nur lokal für die Vorschau genutzt.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="bg-brand-navy text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-display font-extrabold text-xl text-white tracking-tight">
+            Color<span class="brand-gradient-text">Your</span>Dream
+          </p>
+          <p class="text-xs text-slate-400 mt-1">
+            Gedruckte Malbücher &middot; Deutschlandweiter Versand &middot; München
+          </p>
+        </div>
+        <div class="flex items-center gap-6 text-sm text-slate-300">
+          <a href="#rechtliches" class="hover:text-white transition-colors">Impressum</a>
+          <a href="#rechtliches" class="hover:text-white transition-colors">Datenschutz</a>
+          <a href="#bestellen" class="hover:text-white transition-colors">Kontakt</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-700/60 mt-8 pt-6 text-center md:text-left text-xs text-slate-400">
+        &copy; 2026 ColorYourDream. Alle Rechte vorbehalten.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BESTÄTIGUNGS-MODAL ==================== -->
+  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-navy/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 class="font-display font-bold text-xl text-brand-navy text-center">Print-Anfrage ist bereit!</h3>
+      <pre id="modalSummaryText" class="mt-4 bg-brand-slateBg border border-slate-200 rounded-xl p-4 text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      <div id="copyFeedback" class="hidden text-center text-xs font-semibold text-emerald-700 mt-2">In die Zwischenablage kopiert!</div>
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="copySummaryBtn" type="button" class="py-2.5 px-4 rounded-xl text-sm font-semibold text-brand-navy bg-brand-slateBg border border-slate-200 hover:bg-slate-200">Text kopieren</button>
+        <button id="downloadSummaryBtn" type="button" class="py-2.5 px-4 rounded-xl text-sm font-semibold text-brand-navy bg-brand-slateBg border border-slate-200 hover:bg-slate-200">Als .txt speichern</button>
+      </div>
+      <a id="mailtoSummaryLink" href="#" class="mt-2.5 block text-center w-full py-3 rounded-xl text-sm font-semibold text-white brand-gradient-btn">Per E-Mail absenden</a>
+      <button id="closeModalBtn" type="button" class="mt-2.5 w-full py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-brand-navy">Schließen</button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Mobile-Menü
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Live-Titelblatt-Vorschau & Foto-Studio
+    const previewFormatSelect = document.getElementById('previewFormatSelect');
+    const previewNameInput = document.getElementById('previewNameInput');
+    const previewSubtitleInput = document.getElementById('previewSubtitleInput');
+    const previewDedicationInput = document.getElementById('previewDedicationInput');
+    const coverPhotoUpload = document.getElementById('coverPhotoUpload');
+    const lineArtToggle = document.getElementById('lineArtToggle');
+    const studioLineArtToggle = document.getElementById('studioLineArtToggle');
+
+    const coverCategoryBadge = document.getElementById('coverCategoryBadge');
+    const coverTitleDisplay = document.getElementById('coverTitleDisplay');
+    const coverSubtitleDisplay = document.getElementById('coverSubtitleDisplay');
+    const coverDedicationDisplay = document.getElementById('coverDedicationDisplay');
+    const coverVisualGross = document.getElementById('coverVisualGross');
+    const coverVisualKlein = document.getElementById('coverVisualKlein');
+    const coverUploadedImg = document.getElementById('coverUploadedImg');
+
+    let hasUploadedCoverPhoto = false;
+    let studioPhotos = [];
+
+    function syncLineArtToggles(source) {
+      const checked = source.checked;
+      lineArtToggle.checked = checked;
+      studioLineArtToggle.checked = checked;
+      renderStudioGallery();
+      updateLiveCover();
+    }
+
+    function applyPhotoToCover(dataUrl) {
+      if (!dataUrl) {
+        hasUploadedCoverPhoto = false;
+        coverUploadedImg.src = '';
+        updateLiveCover();
+        return;
+      }
+      coverUploadedImg.src = dataUrl;
+      hasUploadedCoverPhoto = true;
+      updateLiveCover();
+    }
+
+    function updateLiveCover() {
+      const isGross = previewFormatSelect.value === 'gross';
+      coverTitleDisplay.textContent = previewNameInput.value.trim() || 'Dein Name / Anlass';
+      coverSubtitleDisplay.textContent = previewSubtitleInput.value.trim() || (isGross ? 'Großformat · bis 30 cm Höhe' : 'Kleinformat · 10–20 cm Höhe');
+      coverDedicationDisplay.textContent = previewDedicationInput.value.trim();
+      coverDedicationDisplay.classList.toggle('hidden', !previewDedicationInput.value.trim());
+
+      if (isGross) {
+        coverCategoryBadge.textContent = 'Großformat (bis 30 cm)';
+        coverCategoryBadge.className = 'inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-blue-50 text-brand-navy border border-blue-200';
+      } else {
+        coverCategoryBadge.textContent = 'Kleinformat (10–20 cm)';
+        coverCategoryBadge.className = 'inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-50 text-amber-800 border border-amber-200';
+      }
+
+      if (hasUploadedCoverPhoto && coverUploadedImg.src) {
+        coverUploadedImg.classList.remove('hidden');
+        coverUploadedImg.classList.toggle('lineart-filter', lineArtToggle.checked);
+        coverVisualGross.classList.add('hidden');
+        coverVisualKlein.classList.add('hidden');
+      } else {
+        coverUploadedImg.classList.add('hidden');
+        coverVisualGross.classList.toggle('hidden', !isGross);
+        coverVisualGross.classList.toggle('flex', isGross);
+        coverVisualKlein.classList.toggle('hidden', isGross);
+        coverVisualKlein.classList.toggle('flex', !isGross);
+      }
+    }
+
+    [previewFormatSelect, previewNameInput, previewSubtitleInput, previewDedicationInput].forEach((el) => {
+      el.addEventListener('input', updateLiveCover);
+      el.addEventListener('change', updateLiveCover);
+    });
+    lineArtToggle.addEventListener('change', () => syncLineArtToggles(lineArtToggle));
+    studioLineArtToggle.addEventListener('change', () => syncLineArtToggles(studioLineArtToggle));
+
+    const studioDropZone = document.getElementById('studioDropZone');
+    const studioPhotoInput = document.getElementById('studioPhotoInput');
+    const studioGalleryGrid = document.getElementById('studioGalleryGrid');
+    const studioEmptyState = document.getElementById('studioEmptyState');
+    const studioCountBadge = document.getElementById('studioCountBadge');
+    const studioClearAllBtn = document.getElementById('studioClearAllBtn');
+
+    function handleStudioFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (files.length === 0) return;
+
+      const wasEmpty = studioPhotos.length === 0;
+      let loaded = 0;
+
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const id = `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`;
+          studioPhotos.push({ id, name: file.name, dataUrl: ev.target.result });
+          loaded += 1;
+          if (loaded === files.length) {
+            if (wasEmpty && studioPhotos.length > 0) {
+              applyPhotoToCover(studioPhotos[0].dataUrl);
+            }
+            renderStudioGallery();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderStudioGallery() {
+      studioCountBadge.textContent = `${studioPhotos.length} Foto(s) ausgewählt`;
+      if (studioPhotos.length === 0) {
+        studioEmptyState.classList.remove('hidden');
+        studioGalleryGrid.classList.add('hidden');
+        studioGalleryGrid.innerHTML = '';
+        return;
+      }
+
+      studioEmptyState.classList.add('hidden');
+      studioGalleryGrid.classList.remove('hidden');
+      studioGalleryGrid.innerHTML = '';
+
+      studioPhotos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between';
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'relative aspect-[4/3] bg-slate-100 overflow-hidden';
+
+        const img = document.createElement('img');
+        img.src = photo.dataUrl;
+        img.alt = photo.name;
+        img.className = `w-full h-full object-cover ${studioLineArtToggle.checked ? 'lineart-filter' : ''}`;
+        imgWrap.appendChild(img);
+
+        if (index === 0) {
+          const badge = document.createElement('span');
+          badge.className = 'absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-navy text-white';
+          badge.textContent = 'Cover aktiv';
+          imgWrap.appendChild(badge);
+        }
+
+        const footer = document.createElement('div');
+        footer.className = 'p-3 space-y-2';
+
+        const nameEl = document.createElement('p');
+        nameEl.className = 'text-xs font-semibold text-slate-700 truncate';
+        nameEl.textContent = photo.name;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-2';
+
+        const setCoverBtn = document.createElement('button');
+        setCoverBtn.type = 'button';
+        setCoverBtn.className = 'flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-semibold bg-brand-slateBg text-brand-navy hover:bg-brand-navy hover:text-white transition-colors';
+        setCoverBtn.textContent = 'Als Cover';
+        setCoverBtn.addEventListener('click', () => {
+          const chosen = studioPhotos.splice(index, 1)[0];
+          studioPhotos.unshift(chosen);
+          applyPhotoToCover(chosen.dataUrl);
+          renderStudioGallery();
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'py-1.5 px-2.5 rounded-lg text-[11px] font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors';
+        deleteBtn.textContent = 'Löschen';
+        deleteBtn.addEventListener('click', () => {
+          studioPhotos.splice(index, 1);
+          applyPhotoToCover(studioPhotos.length > 0 ? studioPhotos[0].dataUrl : '');
+          renderStudioGallery();
+        });
+
+        actions.appendChild(setCoverBtn);
+        actions.appendChild(deleteBtn);
+        footer.appendChild(nameEl);
+        footer.appendChild(actions);
+        card.appendChild(imgWrap);
+        card.appendChild(footer);
+        studioGalleryGrid.appendChild(card);
+      });
+    }
+
+    studioDropZone.addEventListener('click', () => studioPhotoInput.click());
+    studioDropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      studioDropZone.classList.add('border-brand-navy', 'bg-blue-50/50');
+    });
+    studioDropZone.addEventListener('dragleave', () => {
+      studioDropZone.classList.remove('border-brand-navy', 'bg-blue-50/50');
+    });
+    studioDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      studioDropZone.classList.remove('border-brand-navy', 'bg-blue-50/50');
+      handleStudioFiles(e.dataTransfer.files);
+    });
+    studioPhotoInput.addEventListener('change', (e) => handleStudioFiles(e.target.files));
+    studioClearAllBtn.addEventListener('click', () => {
+      studioPhotos = [];
+      studioPhotoInput.value = '';
+      applyPhotoToCover('');
+      renderStudioGallery();
+    });
+
+    coverPhotoUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      handleStudioFiles([file]);
+    });
+
+    // 3. Vorlagen-Tabs
+    const tabButtons = document.querySelectorAll('.template-tab');
+    const tabPanels = document.querySelectorAll('.template-panel');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.classList.toggle('bg-brand-navy', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-slate-700', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-slate-200', !active);
+        });
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.dataset.tabPanel !== target));
+      });
+    });
+
+    // 4. Preis- & Segment-Logik
+    const PRINT_PRICES = {
+      gross: { 10: 14.99, 20: 22.99, 30: 27.99 },
+      klein: { 10: 19.99, 20: 29.99, 30: 36.99 }
+    };
+    const B2B_PACKAGES = {
+      'praxis-starter': { label: 'B2B-Starter (10 Stück)', price: 79 },
+      'praxis-standard': { label: 'B2B-Standard (25 Stück)', price: 149 },
+      'praxis-vorrat': { label: 'B2B-Vorrat (50 Stück)', price: 249 }
+    };
+
+    let currentSegment = 'privat';
+    const segmentPrivatBtn = document.getElementById('segmentPrivatBtn');
+    const segmentPraxisBtn = document.getElementById('segmentPraxisBtn');
+    const privatFields = document.getElementById('privatFields');
+    const praxisFields = document.getElementById('praxisFields');
+    const formatSelect = document.getElementById('formatSelect');
+    const pagesSelect = document.getElementById('pagesSelect');
+    const industrySelect = document.getElementById('industrySelect');
+    const b2bPackageSelect = document.getElementById('b2bPackageSelect');
+    const shippingSelect = document.getElementById('shippingSelect');
+    const pricePreview = document.getElementById('pricePreview');
+    const messageInput = document.getElementById('messageInput');
+    const orderSection = document.getElementById('bestellen');
+
+    function setSegment(seg) {
+      currentSegment = seg;
+      const isPrivat = seg === 'privat';
+      privatFields.classList.toggle('hidden', !isPrivat);
+      privatFields.classList.toggle('grid', isPrivat);
+      praxisFields.classList.toggle('hidden', isPrivat);
+      praxisFields.classList.toggle('grid', !isPrivat);
+
+      segmentPrivatBtn.className = isPrivat
+        ? 'py-2.5 px-4 rounded-lg text-sm font-semibold bg-brand-navy text-white transition-colors'
+        : 'py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white transition-colors';
+      segmentPraxisBtn.className = !isPrivat
+        ? 'py-2.5 px-4 rounded-lg text-sm font-semibold bg-brand-navy text-white transition-colors'
+        : 'py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white transition-colors';
+      updatePricePreview();
+    }
+
+    function updatePricePreview() {
+      const shipping = parseFloat(shippingSelect.value || '0');
+      const base = currentSegment === 'privat'
+        ? PRINT_PRICES[formatSelect.value][pagesSelect.value]
+        : B2B_PACKAGES[b2bPackageSelect.value].price;
+      const total = (base + shipping).toFixed(2).replace('.', ',');
+      pricePreview.textContent = `${total} €`;
+    }
+
+    [formatSelect, pagesSelect, b2bPackageSelect, shippingSelect].forEach((el) => {
+      el.addEventListener('change', updatePricePreview);
+    });
+    segmentPrivatBtn.addEventListener('click', () => setSegment('privat'));
+    segmentPraxisBtn.addEventListener('click', () => setSegment('praxis'));
+
+    document.querySelectorAll('.select-print-pkg').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setSegment('privat');
+        formatSelect.value = btn.dataset.format;
+        pagesSelect.value = btn.dataset.pages;
+        updatePricePreview();
+        orderSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.select-b2b-pkg').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setSegment('praxis');
+        b2bPackageSelect.value = btn.dataset.b2b;
+        updatePricePreview();
+        orderSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.select-industry-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setSegment('praxis');
+        if (btn.dataset.industry) industrySelect.value = btn.dataset.industry;
+        updatePricePreview();
+        orderSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.prefill-template-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setSegment(btn.dataset.selectSegment || 'privat');
+        if (btn.dataset.selectFormat) formatSelect.value = btn.dataset.selectFormat;
+        if (btn.dataset.selectIndustry) industrySelect.value = btn.dataset.selectIndustry;
+        if (btn.dataset.prefillNote) messageInput.value = btn.dataset.prefillNote;
+        updatePricePreview();
+        orderSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 5. Datei-Upload Anzeige + Thumbnails
+    const photoInput = document.getElementById('photoInput');
+    const fileListPreview = document.getElementById('fileListPreview');
+    const uploadThumbnails = document.getElementById('uploadThumbnails');
+
+    photoInput.addEventListener('change', () => {
+      const files = Array.from(photoInput.files || []);
+      uploadThumbnails.innerHTML = '';
+      if (files.length === 0) {
+        fileListPreview.classList.add('hidden');
+        uploadThumbnails.classList.add('hidden');
+        return;
+      }
+      fileListPreview.textContent = `${files.length} Datei(en) ausgewählt`;
+      fileListPreview.classList.remove('hidden');
+      uploadThumbnails.classList.remove('hidden');
+      files.slice(0, 5).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.alt = file.name;
+          img.className = 'w-full h-16 object-cover rounded-lg border border-slate-200';
+          uploadThumbnails.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // 6. Formular-Validierung & Modal
+    const orderForm = document.getElementById('orderForm');
+    const formError = document.getElementById('formError');
+    const confirmationModal = document.getElementById('confirmationModal');
+    const modalSummaryText = document.getElementById('modalSummaryText');
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+    const downloadSummaryBtn = document.getElementById('downloadSummaryBtn');
+    const mailtoSummaryLink = document.getElementById('mailtoSummaryLink');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    let latestSummary = '';
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      copyFeedback.classList.add('hidden');
+
+      const coverName = document.getElementById('coverNameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const rightsOk = document.getElementById('rightsCheckbox').checked;
+      const privacyOk = document.getElementById('privacyCheckbox').checked;
+
+      if (!coverName) {
+        formError.textContent = 'Bitte gib einen Namen, Anlass oder Betriebs-/Praxisnamen ein.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        formError.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!rightsOk || !privacyOk) {
+        formError.textContent = 'Bitte bestätige die Hinweise zu Bildrechten und Datenschutz.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const shipping = parseFloat(shippingSelect.value || '0');
+      const shippingLabel = shippingSelect.options[shippingSelect.selectedIndex].text;
+      let paketInfo = '';
+      let basePrice = 0;
+
+      if (currentSegment === 'privat') {
+        const fmt = formatSelect.value === 'gross' ? 'Großformat (bis 30 cm)' : 'Kleinformat (10–20 cm)';
+        basePrice = PRINT_PRICES[formatSelect.value][pagesSelect.value];
+        paketInfo = `Privatkunde Print · ${fmt} · ${pagesSelect.value} Seiten (${basePrice.toFixed(2).replace('.', ',')} €)`;
+      } else {
+        const b2b = B2B_PACKAGES[b2bPackageSelect.value];
+        const industry = industrySelect.value;
+        basePrice = b2b.price;
+        paketInfo = `B2B (${industry}) · ${b2b.label} (${basePrice.toFixed(2).replace('.', ',')} €)`;
+      }
+
+      const total = (basePrice + shipping).toFixed(2).replace('.', ',');
+      const fileCount = Math.max((photoInput.files || []).length, studioPhotos.length);
+
+      latestSummary = [
+        'ColorYourDream – Print-Bestellanfrage',
+        '=======================================',
+        `Paket: ${paketInfo}`,
+        `Name / Anlass / Betrieb: ${coverName}`,
+        `E-Mail: ${email}`,
+        `Versand (DE, Vorkasse): ${shippingLabel}`,
+        `Gesamtvorschau: ${total} € (zzgl. ggf. Sonderwünsche)`,
+        `Dateien: ${fileCount > 0 ? fileCount + ' Datei(en)' : 'Keine'}`,
+        `Details: ${messageInput.value.trim() || '–'}`
+      ].join('\n');
+
+      modalSummaryText.textContent = latestSummary;
+      mailtoSummaryLink.href = `mailto:Bass_felix@web.de?subject=${encodeURIComponent('Print-Anfrage ColorYourDream: ' + coverName)}&body=${encodeURIComponent(latestSummary)}`;
+
+      confirmationModal.classList.remove('hidden');
+      confirmationModal.classList.add('flex');
+    });
+
+    copySummaryBtn.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = latestSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      copyFeedback.classList.remove('hidden');
+    });
+
+    downloadSummaryBtn.addEventListener('click', () => {
+      const blob = new Blob([latestSummary], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ColorYourDream-Print-Anfrage.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      confirmationModal.classList.add('hidden');
+      confirmationModal.classList.remove('flex');
+    });
+    confirmationModal.addEventListener('click', (e) => {
+      if (e.target === confirmationModal) {
+        confirmationModal.classList.add('hidden');
+        confirmationModal.classList.remove('flex');
+      }
+    });
+
+    // 7. FAQ-Akkordeon
+    document.querySelectorAll('.faq-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const item = toggle.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        const isOpen = !content.classList.contains('hidden');
+        document.querySelectorAll('.faq-content').forEach((c) => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach((i) => i.classList.remove('rotate-180'));
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // Initialisierung
+    updateLiveCover();
+    updatePricePreview();
+  </script>
+</body>
+</html>
